@@ -54,7 +54,18 @@ flutter pub get
 flutter run
 ```
 
-Configure the API base URL in `lib/services/api_service.dart` to match your backend URL.
+API base URL defaults:
+- Android emulator: `http://10.0.2.2:8000/api`
+- iOS/Web/Desktop: `http://127.0.0.1:8000/api`
+- Physical device (same WiFi): `flutter run --dart-define=API_BASE_URL=http://10.115.148.229:8000/api`
+
+Backend for LAN testing:
+```bash
+cd backend
+php artisan serve --host=0.0.0.0 --port=8000
+```
+
+See `frontend/lib/services/api_service.dart` for the default base URL logic.
 
 ## API Endpoints
 
@@ -82,6 +93,40 @@ Employees with exactly 5 years are NOT highlighted. Inactive employees are never
 - `frontend` - Flutter frontend development
 
 See [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) for details.
+
+## Commit History
+
+```
+*   0ae9180 merge: integrate frontend into main
+|\  
+| * fa1c67a chore(frontend): initialize Flutter application
+* |   134e1f6 merge: integrate backend into main
+|\ \  
+| * 69ea3bf chore(backend): initialize Laravel application
+|/  
+* aee0695 chore: initialize project structure
+```
+
+## Test Results
+
+- **Backend**: 16 tests passing (76 assertions)
+  - CRUD operations: index, show, store, update, destroy
+  - Validation: required fields, unique employee_code, email format
+  - Error handling: 404 for non-existent employees
+  - Business logic: eligibility calculation for all scenarios
+
+## Seed Data Scenarios
+
+| Employee | Status | Years | Eligible |
+|----------|--------|-------|----------|
+| EMP001 John Smith | Active | 7+ | Yes (Green) |
+| EMP002 Jane Doe | Active | 2 | No |
+| EMP003 Bob Wilson | Active | 5 | No (exactly 5) |
+| EMP004 Alice Brown | Inactive | 8+ | No |
+| EMP005 Charlie Lee | Inactive | <1 | No |
+| EMP006 Sarah Connor | Active | 6+ | Yes (Green) |
+| EMP007 Mike Johnson | Active | 4 | No |
+| EMP008 Emily Davis | Active | 1 | No |
 
 ## Documentation
 - [Specification](docs/SPEC.md)
