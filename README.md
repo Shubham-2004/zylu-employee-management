@@ -83,6 +83,40 @@ Employees with exactly 5 years are NOT highlighted. Inactive employees are never
 
 See [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md) for details.
 
+## Commit History
+
+```
+*   0ae9180 merge: integrate frontend into main
+|\  
+| * fa1c67a chore(frontend): initialize Flutter application
+* |   134e1f6 merge: integrate backend into main
+|\ \  
+| * 69ea3bf chore(backend): initialize Laravel application
+|/  
+* aee0695 chore: initialize project structure
+```
+
+## Test Results
+
+- **Backend**: 16 tests passing (76 assertions)
+  - CRUD operations: index, show, store, update, destroy
+  - Validation: required fields, unique employee_code, email format
+  - Error handling: 404 for non-existent employees
+  - Business logic: eligibility calculation for all scenarios
+
+## Seed Data Scenarios
+
+| Employee | Status | Years | Eligible |
+|----------|--------|-------|----------|
+| EMP001 John Smith | Active | 7+ | Yes (Green) |
+| EMP002 Jane Doe | Active | 2 | No |
+| EMP003 Bob Wilson | Active | 5 | No (exactly 5) |
+| EMP004 Alice Brown | Inactive | 8+ | No |
+| EMP005 Charlie Lee | Inactive | <1 | No |
+| EMP006 Sarah Connor | Active | 6+ | Yes (Green) |
+| EMP007 Mike Johnson | Active | 4 | No |
+| EMP008 Emily Davis | Active | 1 | No |
+
 ## Documentation
 - [Specification](docs/SPEC.md)
 - [Architecture](docs/ARCHITECTURE.md)
