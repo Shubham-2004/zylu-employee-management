@@ -1,17 +1,33 @@
-# employee_management
+# Flutter frontend
 
-A new Flutter project.
+The app loads employee records from the Laravel API using Dio. Employee service
+years are calculated from the joining-date anniversary, and only active
+employees with more than five completed years are highlighted in green.
 
-## Getting Started
+## Run
 
-This project is a starting point for a Flutter application.
+From this directory:
 
-A few resources to get you started if this is your first Flutter project:
+```shell
+flutter pub get
+flutter run
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+By default, the API URL is `http://10.0.2.2:8000/api` on Android emulators and
+`http://localhost:8000/api` on web, desktop, and iOS simulators. Override it
+when running the app with:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```shell
+flutter run --dart-define=API_BASE_URL=http://<host>:8000/api
+```
+
+Use the development machine's LAN address for a physical device. Android debug
+builds permit HTTP for local development; release builds should use an HTTPS
+API URL.
+
+## Verify
+
+```shell
+flutter analyze
+flutter test
+```

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../models/employee.dart';
 import '../providers/employee_provider.dart';
 import '../widgets/employee_card.dart';
 
@@ -13,41 +15,39 @@ class EmployeeListScreen extends ConsumerWidget {
         title: const Text('Employee Management'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
-      body: ref.watch(employeesProvider).when(
-        data: (employees) => Column(
-          children: [
-            _EmployeeStats(employees: employees),
-            const Divider(height: 1),
-            Expanded(
-              child: employees.isEmpty
-                  ? const _EmptyState()
-                  : _EmployeeList(employees: employees),
+      body: ref
+          .watch(employeesProvider)
+          .when(
+            data: (employees) => Column(
+              children: [
+                _EmployeeStats(employees: employees),
+                const Divider(height: 1),
+                Expanded(
+                  child: employees.isEmpty
+                      ? const _EmptyState()
+                      : _EmployeeList(employees: employees),
+                ),
+              ],
             ),
-          ],
-        ),
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => _ErrorState(
-          message: error.toString(),
-          onRetry: () => ref.invalidate(employeesProvider),
-        ),
-      ),
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (error, stack) => _ErrorState(
+              message: error.toString(),
+              onRetry: () => ref.invalidate(employeesProvider),
+            ),
+          ),
     );
   }
 }
 
 class _EmployeeStats extends StatelessWidget {
-  final List<dynamic> employees;
+  final List<Employee> employees;
 
   const _EmployeeStats({required this.employees});
 
   @override
   Widget build(BuildContext context) {
-    final activeCount = employees
-        .where((e) => e.isActive)
-        .length;
-    final eligibleCount = employees
-        .where((e) => e.isEligible)
-        .length;
+    final activeCount = employees.where((e) => e.isActive).length;
+    final eligibleCount = employees.where((e) => e.isEligible).length;
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -60,11 +60,7 @@ class _EmployeeStats extends StatelessWidget {
             value: employees.length,
             color: Colors.blue,
           ),
-          _StatCard(
-            label: 'Active',
-            value: activeCount,
-            color: Colors.green,
-          ),
+          _StatCard(label: 'Active', value: activeCount, color: Colors.green),
           _StatCard(
             label: 'Eligible',
             value: eligibleCount,
@@ -81,7 +77,11 @@ class _StatCard extends StatelessWidget {
   final int value;
   final Color color;
 
-  const _StatCard({required this.label, required this.value, required this.color});
+  const _StatCard({
+    required this.label,
+    required this.value,
+    required this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -97,10 +97,7 @@ class _StatCard extends StatelessWidget {
         ),
         Text(
           label,
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey.shade600,
-          ),
+          style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
         ),
       ],
     );
@@ -108,7 +105,7 @@ class _StatCard extends StatelessWidget {
 }
 
 class _EmployeeList extends StatelessWidget {
-  final List<dynamic> employees;
+  final List<Employee> employees;
 
   const _EmployeeList({required this.employees});
 
