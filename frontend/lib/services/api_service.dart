@@ -31,6 +31,8 @@ class ApiService {
       return 'http://10.0.2.2:8000/api';
     }
 
+    // For iOS simulator/desktop use localhost. For real device, run with:
+    // flutter run --dart-define=API_BASE_URL=http://10.142.13.229:8000/api
     return 'http://127.0.0.1:8000/api';
   }
 
