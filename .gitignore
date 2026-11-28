@@ -38,3 +38,4 @@ node_modules/
 # Generated
 *.generated.dart
 *.gen.dart
+*.commandcode

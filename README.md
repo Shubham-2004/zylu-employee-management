@@ -54,7 +54,18 @@ flutter pub get
 flutter run
 ```
 
-Configure the API base URL in `lib/services/api_service.dart` to match your backend URL.
+API base URL defaults:
+- Android emulator: `http://10.0.2.2:8000/api`
+- iOS/Web/Desktop: `http://127.0.0.1:8000/api`
+- Physical device (same WiFi): `flutter run --dart-define=API_BASE_URL=http://10.115.148.229:8000/api`
+
+Backend for LAN testing:
+```bash
+cd backend
+php artisan serve --host=0.0.0.0 --port=8000
+```
+
+See `frontend/lib/services/api_service.dart` for the default base URL logic.
 
 ## API Endpoints
 
