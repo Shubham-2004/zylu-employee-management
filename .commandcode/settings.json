@@ -1,7 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Shell(git:*)"
+      "Shell(git:*)",
+      "Shell(gh:*)",
+      "Shell(php --version 2>&1; composer --version 2>&1)",
+      "Shell(where:*)"
     ],
     "deny": [],
     "defaultMode": "default"
