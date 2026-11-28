@@ -16,7 +16,6 @@
 /frontend/.flutter-plugins
 /frontend/.flutter-plugins-dependencies
 /frontend/.metadata
-/frontend/pubspec.lock
 
 # IDE
 /.idea/

@@ -1,70 +1,118 @@
-import 'dart:convert';
-import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+
 import '../models/employee.dart';
 
 class ApiService {
-  static const String baseUrl = String.fromEnvironment(
+  static const String _configuredBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://localhost:8000/api',
   );
 
-  Future<List<Employee>> fetchEmployees() async {
-    final response = await http.get(Uri.parse('$baseUrl/employees'));
+  ApiService({Dio? dio, String? baseUrl})
+    : _dio =
+          dio ??
+          Dio(
+            BaseOptions(
+              baseUrl: baseUrl ?? _defaultBaseUrl,
+              connectTimeout: const Duration(seconds: 10),
+              receiveTimeout: const Duration(seconds: 10),
+              headers: const {'Accept': 'application/json'},
+            ),
+          );
 
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body) as Map<String, dynamic>;
-      return Employee.fromJsonList(data['data'] as List<dynamic>);
+  final Dio _dio;
+
+  static String get _defaultBaseUrl {
+    if (_configuredBaseUrl.isNotEmpty) {
+      return _configuredBaseUrl;
     }
 
-    throw Exception('Failed to load employees: ${response.statusCode}');
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      return 'http://10.0.2.2:8000/api';
+    }
+
+    return 'http://localhost:8000/api';
+  }
+
+  Future<List<Employee>> fetchEmployees() async {
+    return _withDioErrors(() async {
+      final response = await _dio.get<Object?>('employees');
+      final data = _responseData(response.data);
+      final employees = data['data'];
+      if (employees is! List) {
+        throw const FormatException('The employee list response is invalid.');
+      }
+
+      return Employee.fromJsonList(employees);
+    });
   }
 
   Future<Employee> getEmployee(int id) async {
-    final response = await http.get(Uri.parse('$baseUrl/employees/$id'));
-
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body) as Map<String, dynamic>;
-      return Employee.fromJson(data['data'] as Map<String, dynamic>);
-    }
-
-    throw Exception('Failed to load employee: ${response.statusCode}');
+    return _withDioErrors(() async {
+      final response = await _dio.get<Object?>('employees/$id');
+      return Employee.fromJson(_responseData(response.data)['data']);
+    });
   }
 
   Future<Employee> createEmployee(Map<String, dynamic> data) async {
-    final response = await http.post(
-      Uri.parse('$baseUrl/employees'),
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode(data),
-    );
-
-    if (response.statusCode == 201) {
-      final result = jsonDecode(response.body) as Map<String, dynamic>;
-      return Employee.fromJson(result['data'] as Map<String, dynamic>);
-    }
-
-    throw Exception('Failed to create employee: ${response.statusCode}');
+    return _withDioErrors(() async {
+      final response = await _dio.post<Object?>('employees', data: data);
+      return Employee.fromJson(_responseData(response.data)['data']);
+    });
   }
 
   Future<Employee> updateEmployee(int id, Map<String, dynamic> data) async {
-    final response = await http.put(
-      Uri.parse('$baseUrl/employees/$id'),
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode(data),
-    );
-
-    if (response.statusCode == 200) {
-      final result = jsonDecode(response.body) as Map<String, dynamic>;
-      return Employee.fromJson(result['data'] as Map<String, dynamic>);
-    }
-
-    throw Exception('Failed to update employee: ${response.statusCode}');
+    return _withDioErrors(() async {
+      final response = await _dio.put<Object?>('employees/$id', data: data);
+      return Employee.fromJson(_responseData(response.data)['data']);
+    });
   }
 
   Future<void> deleteEmployee(int id) async {
-    final response = await http.delete(Uri.parse('$baseUrl/employees/$id'));
+    await _withDioErrors(() async {
+      await _dio.delete<Object?>('employees/$id');
+    });
+  }
 
-    if (response.statusCode != 204) {
-      throw Exception('Failed to delete employee: ${response.statusCode}');
+  Map<String, dynamic> _responseData(Object? value) {
+    if (value is Map<String, dynamic>) {
+      return value;
+    }
+    throw const FormatException('The server returned an invalid response.');
+  }
+
+  Future<T> _withDioErrors<T>(Future<T> Function() request) async {
+    try {
+      return await request();
+    } on DioException catch (error) {
+      final responseData = error.response?.data;
+      final serverMessage = responseData is Map<String, dynamic>
+          ? responseData['message']
+          : null;
+      final message = serverMessage is String && serverMessage.isNotEmpty
+          ? serverMessage
+          : switch (error.type) {
+              DioExceptionType.connectionTimeout ||
+              DioExceptionType.sendTimeout ||
+              DioExceptionType.receiveTimeout =>
+                'The request timed out. Please try again.',
+              DioExceptionType.connectionError => 'Unable to connect to the server. Check your connection and API URL.',
+              _ =>
+                error.response?.statusCode == null
+                    ? 'The request failed. Please try again.'
+                    : 'The server returned an error (${error.response!.statusCode}).',
+            };
+      throw ApiException(message, statusCode: error.response?.statusCode);
     }
   }
+}
+
+class ApiException implements Exception {
+  const ApiException(this.message, {this.statusCode});
+
+  final String message;
+  final int? statusCode;
+
+  @override
+  String toString() => message;
 }
