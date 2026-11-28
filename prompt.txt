@@ -1,0 +1,314 @@
+Act as a senior AI-native full-stack engineer and Git/GitHub expert. Build a complete **Employee Management Application** for my Zylu technical coding assignment using **Laravel (PHP) for the backend, Flutter for the frontend, and SQLite or MySQL for the database**.
+
+Follow a specification-driven development approach. First understand the requirements, plan the implementation, and then develop the application step by step. Write clean, maintainable, well-structured, and production-quality code.
+
+# 1. Application Requirements
+
+Build an Employee Management application with the following functionality:
+
+- Fetch and display all employees from the Laravel backend.
+- Display employee information:
+  - Employee ID
+  - Employee name
+  - Email
+  - Designation
+  - Joining date
+  - Employment status (Active/Inactive)
+- Highlight an employee's card or row in **green** if BOTH conditions are satisfied:
+  1. The employee is currently active.
+  2. The employee has completed more than 5 years of service.
+- Employees who have completed exactly 5 years must NOT be highlighted green.
+- Inactive employees must never be highlighted green, regardless of their years of service.
+- Calculate completed years dynamically using the joining date and current date. Do not store eligibility permanently in the database.
+- Display a clear visual distinction between eligible and non-eligible employees.
+
+# 2. Backend – Laravel and PHP
+
+Create a REST API using Laravel.
+
+Create an Employee model and migration with these fields:
+
+- id
+- employee_code
+- name
+- email
+- designation
+- joining_date
+- is_active
+- created_at
+- updated_at
+
+Implement these API endpoints:
+
+- GET /api/employees – Fetch all employees.
+- GET /api/employees/{id} – Fetch an employee by ID.
+- POST /api/employees – Create an employee.
+- PUT /api/employees/{id} – Update an employee.
+- DELETE /api/employees/{id} – Delete an employee.
+
+Requirements:
+- Use Laravel migrations.
+- Use proper request validation.
+- Use Eloquent ORM.
+- Return consistent JSON responses.
+- Handle errors appropriately with meaningful HTTP status codes.
+- Calculate completed years accurately using Carbon.
+- Include realistic employee seed data covering all important scenarios.
+- Keep controllers, models, routes, and business logic organized.
+
+# 3. Frontend – Flutter
+
+Create a Flutter application that communicates with the Laravel REST API.
+
+Requirements:
+- Build a clean, modern, responsive employee listing screen.
+- Fetch employee data from the backend.
+- Display employee details in attractive cards or a structured list.
+- Highlight eligible employees in green.
+- Clearly display Active/Inactive status.
+- Show employee counts and active employee counts.
+- Implement loading, error, and empty states.
+- Handle API and network errors gracefully.
+- Separate models, API services, screens, and reusable widgets.
+- Use appropriate Flutter best practices.
+
+# 4. Business Logic
+
+Implement this logic accurately:
+
+IF employee.is_active == true AND completedYearsOfService > 5:
+    Highlight employee in green.
+ELSE:
+    Display employee using the normal style.
+
+Use anniversary-aware date calculations. Do not calculate years simply by subtracting calendar years.
+
+# 5. Project Structure
+
+Organize the repository as follows:
+
+- backend/ – Laravel application.
+- frontend/ – Flutter application.
+- docs/ – Project documentation.
+
+Create these documentation files:
+
+- docs/SPEC.md
+- docs/ARCHITECTURE.md
+- docs/API.md
+- docs/DEVELOPMENT_PLAN.md
+- docs/GIT_WORKFLOW.md
+- README.md
+
+# 6. Git and GitHub Repository Workflow
+
+Git and GitHub are important parts of this assignment. Use a proper branch-based workflow and maintain a clean commit history.
+
+## Repository setup
+
+- Create a Git repository in the project root.
+- Initialize the default branch as `main`.
+- Create a GitHub repository for the project.
+- Connect the local repository to the GitHub remote.
+- Use a meaningful repository name, such as `zylu-employee-management`.
+- Add a professional `.gitignore` covering Laravel, Flutter, IDE files, build outputs, environment files, and generated files.
+- Never commit `.env`, API secrets, credentials, database passwords, or other sensitive information.
+- Include an appropriate `.env.example` for the backend.
+
+## Required branches
+
+Create exactly these working branches:
+
+1. `frontend` – All Flutter frontend development.
+2. `backend` – All Laravel backend development.
+3. `main` – Final stable and integrated application.
+
+Follow this workflow:
+
+**Step 1: Initialize the repository**
+- Create the project root.
+- Initialize Git.
+- Make the initial project structure commit on `main`.
+- Push `main` to GitHub.
+
+**Step 2: Backend development**
+- Create and switch to the `backend` branch.
+- Implement Laravel setup, database configuration, migrations, models, controllers, API routes, validation, business logic, seeders, and backend tests.
+- Commit backend changes in logical, small commits.
+- Push the `backend` branch to GitHub.
+
+**Step 3: Frontend development**
+- Create and switch to the `frontend` branch from `main`.
+- Implement Flutter setup, models, API services, employee listing screen, widgets, loading/error states, green highlighting, and frontend tests.
+- Commit frontend changes in logical, small commits.
+- Push the `frontend` branch to GitHub.
+
+**Step 4: Integrate both branches**
+- Switch to `main`.
+- Merge the `backend` branch into `main`.
+- Resolve any conflicts carefully and test the backend.
+- Merge the `frontend` branch into `main`.
+- Resolve any conflicts carefully and test the complete application.
+- Ensure both backend and frontend folders exist together in the final `main` branch.
+- Push the updated `main` branch to GitHub.
+
+**Step 5: Final verification**
+- Check that all three branches exist on GitHub.
+- Confirm that both feature branches have been merged into `main`.
+- Verify that `main` contains the complete working application.
+- Run all available tests.
+- Check Git status and ensure there are no unintended uncommitted files.
+- Provide the GitHub repository URL.
+
+## Commit strategy – Small and meaningful commits
+
+Do NOT make one huge commit containing the entire project.
+
+Make small, logical commits after completing individual tasks. Each commit must represent one meaningful change.
+
+Use conventional commit messages where appropriate:
+
+- `chore: initialize project structure`
+- `docs: add project specification`
+- `chore(backend): initialize Laravel application`
+- `feat(backend): add employee database migration`
+- `feat(backend): implement employee model`
+- `feat(backend): add employee REST API`
+- `feat(backend): implement employee eligibility logic`
+- `test(backend): add employee API tests`
+- `chore(frontend): initialize Flutter application`
+- `feat(frontend): add employee model`
+- `feat(frontend): implement employee API service`
+- `feat(frontend): build employee listing screen`
+- `feat(frontend): highlight eligible employees`
+- `test(frontend): add employee UI tests`
+- `docs: update setup and API documentation`
+- `merge: integrate backend and frontend`
+
+Commit rules:
+- Commit after each meaningful feature or completed task.
+- Keep commits focused and easy to review.
+- Never commit broken or unfinished code intentionally.
+- Do not create fake commits or manipulate commit dates.
+- Do not amend or rewrite published history unless absolutely necessary and explicitly justified.
+- Push each working branch after its development milestones.
+- Use descriptive commit messages.
+- Keep the commit history professional and understandable.
+
+Important: If GitHub authentication is not configured, ask me to authenticate rather than inventing credentials or claiming that the repository was created. If repository creation requires my permission, explain the required step and wait for approval.
+
+# 7. Development Workflow
+
+Follow these steps in order:
+
+1. Analyze the assignment requirements.
+2. Write the project specification.
+3. Define the system architecture.
+4. Plan the database schema and API structure.
+5. Initialize the Git repository and GitHub workflow.
+6. Create the `frontend` and `backend` branches.
+7. Set up the Laravel backend on the `backend` branch.
+8. Implement database migration, model, controller, routes, business logic, and seed data.
+9. Test all backend API endpoints.
+10. Set up Flutter on the `frontend` branch.
+11. Implement employee models and API integration.
+12. Build the employee listing UI.
+13. Implement green highlighting based on the business rules.
+14. Integrate Flutter with Laravel.
+15. Test the complete application.
+16. Merge `backend` and `frontend` into `main`.
+17. Run final tests on `main`.
+18. Update documentation.
+19. Push all branches to GitHub.
+20. Prepare the final submission.
+
+# 8. Test Scenarios
+
+Include employee records covering:
+
+- Active employee with more than 5 years of service – GREEN.
+- Active employee with less than 5 years of service – NORMAL.
+- Active employee with exactly 5 years of service – NORMAL.
+- Inactive employee with more than 5 years of service – NORMAL.
+- Inactive employee with less than 5 years of service – NORMAL.
+
+Also test:
+- Invalid employee data.
+- Missing required fields.
+- Invalid employee ID.
+- Empty employee list.
+- API connection failures.
+- Date boundary conditions.
+
+# 9. Code Quality
+
+- Follow Laravel and Flutter coding conventions.
+- Use reusable components and clean architecture.
+- Avoid unnecessary complexity.
+- Avoid hardcoded employee data in Flutter.
+- Fetch employee data from the backend API.
+- Use proper exception handling.
+- Keep business logic easy to understand and test.
+- Add comments only where they improve clarity.
+- Do not introduce unnecessary dependencies.
+
+# 10. Documentation and Submission
+
+Create a detailed README.md containing:
+
+- Project overview.
+- Features.
+- Technology stack.
+- Folder structure.
+- Prerequisites.
+- Backend setup instructions.
+- Frontend setup instructions.
+- Database configuration.
+- API endpoint documentation.
+- How to run the application.
+- How to run tests.
+- Sample employee data and business rules.
+- Git branch strategy.
+- Important commits and development history.
+- GitHub repository URL.
+
+Also create `docs/GIT_WORKFLOW.md` explaining:
+- Branch purpose.
+- Commit naming convention.
+- When to commit and push.
+- How to merge feature branches into main.
+- How to resolve merge conflicts.
+- How to verify the final repository.
+
+# 11. Final Deliverables
+
+At completion, provide:
+
+1. Complete Laravel backend source code.
+2. Complete Flutter frontend source code.
+3. Database migrations and seeders.
+4. API documentation.
+5. Project specification and architecture documentation.
+6. Testing documentation and results.
+7. README with setup instructions.
+8. GitHub repository URL.
+9. `main`, `frontend`, and `backend` branches.
+10. A clear summary of the commits made on each branch.
+11. Confirmation of which branches were merged into `main`.
+
+# 12. Important Instructions
+
+- Work directly in the current project directory.
+- Inspect existing files before making changes.
+- Do not overwrite existing work without checking it.
+- Use the terminal to create and configure the project.
+- Run the application and tests wherever possible.
+- Fix errors instead of merely explaining them.
+- Do not leave incomplete TODO implementations.
+- Do not claim that something works unless it has been tested.
+- Do not claim that GitHub pushes or merges succeeded unless verified.
+- Keep the implementation understandable so I can explain every part during my technical interview.
+- Use your AI coding capabilities to complete the implementation, but explain important technical decisions and commands as you work.
+- Ask for my approval before destructive Git operations or any action that could overwrite remote work.
+
+**Start by analyzing the requirements and creating the project specification. Then initialize Git, establish the three-branch workflow, and proceed step by step with the implementation.**

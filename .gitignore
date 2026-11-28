@@ -1,0 +1,41 @@
+# Laravel
+/backend/vendor/
+/backend/bootstrap/cache/*
+/backend/storage/logs/*
+/backend/storage/framework/cache/*
+/backend/storage/framework/sessions/*
+/backend/storage/framework/views/*
+/backend/.env
+/backend/.phpunit.result.cache
+/backend/Homestead.json
+/backend/Homestead.yaml
+
+# Flutter
+/frontend/build/
+/frontend/.dart_tool/
+/frontend/.flutter-plugins
+/frontend/.flutter-plugins-dependencies
+/frontend/.metadata
+/frontend/pubspec.lock
+
+# IDE
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+
+# Environment
+*.env.*.local
+*.env.local
+
+# Node (if used for tooling)
+node_modules/
+
+# Generated
+*.generated.dart
+*.gen.dart
