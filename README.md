@@ -9,6 +9,24 @@ A full-stack Employee Management system built with Laravel and Flutter for the Z
 - Responsive Flutter UI with loading, error, and empty states
 - Employee statistics dashboard
 - Anniversary-aware service year calculation
+- Search by name, email, or designation
+- Filter chips: All / Active / Inactive / Eligible
+- Tappable employee cards opening a detail bottom sheet
+- Mock data fallback when the backend is unreachable (demo/screenshots)
+
+## UI Overview
+
+**Employee list screen**
+- Large title header with refresh button
+- Team overview stat cards: Total / Active / Eligible
+- Search field for filtering by name, email, or designation
+- Filter chips: All / Active / Inactive / Eligible
+- Employee cards with green border + "Eligible for recognition" badge for eligible employees
+
+**Employee detail bottom sheet**
+- Tap any employee card to open a bottom sheet
+- Shows profile avatar, name, designation, employee ID, email, joining date, years of service, and status
+- Displays an eligibility callout banner
 
 ## Technology Stack
 - **Backend**: Laravel (PHP 8.1+)
