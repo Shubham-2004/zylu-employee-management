@@ -28,6 +28,17 @@ A full-stack Employee Management system built with Laravel and Flutter for the Z
 - Shows profile avatar, name, designation, employee ID, email, joining date, years of service, and status
 - Displays an eligibility callout banner
 
+## Screenshots
+
+### Employee list with stats and filters
+![Employee list with stats and filters](docs/images/employee-list-stats.png)
+
+### Employee detail bottom sheet
+![Employee detail bottom sheet](docs/images/employee-detail-sheet.png)
+
+### Eligible employees list
+![Eligible employees list](docs/images/employee-eligible-list.png)
+
 ## Technology Stack
 - **Backend**: Laravel (PHP 8.1+)
 - **Database**: SQLite
