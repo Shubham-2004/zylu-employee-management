@@ -31,13 +31,13 @@ A full-stack Employee Management system built with Laravel and Flutter for the Z
 ## Screenshots
 
 ### Employee list with stats and filters
-![Employee list with stats and filters](docs/images/employee-list-stats.png)
+![Employee list with stats and filters](docs/images/employee-list-stats.jpeg)
 
 ### Employee detail bottom sheet
-![Employee detail bottom sheet](docs/images/employee-detail-sheet.png)
+![Employee detail bottom sheet](docs/images/employee-detail-sheet.jpeg)
 
 ### Eligible employees list
-![Eligible employees list](docs/images/employee-eligible-list.png)
+![Eligible employees list](docs/images/employee-eligible-list.jpeg)
 
 ## Technology Stack
 - **Backend**: Laravel (PHP 8.1+)
